@@ -1,0 +1,680 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter" sans-serif;
+}
+/* CSS Variables */
+:root {
+  /* Colors using HSLA */
+  --primary-color: hsla(208, 100%, 35%, 1); /* Deep Blue */
+  --primary-light: hsla(208, 100%, 55%, 1);
+  --secondary-color: hsla(16, 100%, 50%, 1); /* Orange/Red */
+  --text-dark: hsla(0, 0%, 20%, 1);
+  --text-light: hsla(0, 0%, 100%, 1);
+  --background-light: hsla(210, 30%, 98%, 1); /* Very light blue-gray */
+  --card-background: hsla(0, 0%, 100%, 1);
+  --border-color: hsla(210, 10%, 80%, 1);
+  --paid-status-color: hsla(120, 39%, 45%, 1); /* Green */
+  --unpaid-status-color: hsla(30, 80%, 55%, 1); /* Amber */
+  --overdue-status-color: hsla(0, 70%, 50%, 1); /* Red */
+
+  /* Spacing */
+  --spacing-unit: 8px;
+  --padding-small: calc(var(--spacing-unit) * 1); /* 8px */
+  --padding-medium: calc(var(--spacing-unit) * 2); /* 16px */
+  --padding-large: calc(var(--spacing-unit) * 3); /* 24px */
+
+  /* Typography */
+  --font-base: 16px;
+  --font-small: 0.85rem;
+  --font-medium: 1rem;
+  --font-large: 1.25rem;
+  --font-xl: 1.75rem;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--background-light);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ------------------------------------------- */
+
+/* ## Header Section (Sidebar) */
+
+.header-section {
+  width: 250px;
+  background-color: var(--card-background);
+  padding: var(--padding-large) var(--padding-medium);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.logo-container h3 {
+  color: var(--primary-color);
+  font-size: var(--font-xl);
+}
+
+.logo-container p {
+  font-size: var(--font-small);
+  color: hsla(0, 0%, 50%, 1);
+}
+
+.left-header-container,
+.setting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-small);
+  margin-top: var(--padding-large);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-small);
+  padding: var(--padding-small);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Pseudo-class: Hover effect for navigation links */
+.nav-link:hover {
+  background-color: hsla(208, 100%, 90%, 1);
+  color: var(--primary-color);
+}
+
+/* Pseudo-class: Targeting the last child in the left-header-container to simulate an active link */
+.left-header-container .nav-link:last-child {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+}
+
+.left-header-container .nav-link:last-child h3,
+.left-header-container .nav-link:last-child i {
+  color: var(--text-light);
+}
+
+.nav-link i,
+.nav-link span {
+  font-size: var(--font-large);
+  color: var(--text-dark);
+}
+
+.nav-link h3 {
+  font-size: var(--font-medium);
+  font-weight: normal;
+}
+
+/* ------------------------------------------- */
+
+/* ## Hero Section (Main Content) */
+
+.hero-section {
+  flex-grow: 1;
+  padding: var(--padding-large);
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-large);
+}
+
+/* Dashboard Header */
+.dashboard-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-link h2 {
+  font-size: var(--font-xl);
+}
+
+.search-link-container {
+  display: flex;
+  align-items: center;
+  gap: var(--padding-medium);
+}
+
+.search {
+  background-color: var(--card-background);
+  padding: var(--padding-small);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px hsla(0, 0%, 0%, 0.1);
+  cursor: pointer;
+}
+
+.search i,
+.search span {
+  color: var(--primary-color);
+}
+
+.avatar img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-color);
+}
+
+/* Overview and Download Buttons */
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.overview-details a {
+  text-decoration: none;
+  color: var(--text-dark);
+  padding: var(--padding-small);
+  transition: color 0.2s, border-bottom 0.2s;
+}
+
+.overview-details a:hover {
+  color: var(--primary-light);
+}
+
+/* Pseudo-class: Targeting the first anchor for active/highlighted state */
+.overview-details a:first-child {
+  color: var(--primary-color);
+  font-weight: bold;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.download button {
+  padding: var(--padding-small) var(--padding-medium);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: var(--font-medium);
+  margin-left: var(--spacing-unit);
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+/* Pseudo-class: Hover effect for buttons */
+.download button:hover {
+  opacity: 0.9;
+}
+
+.download button:first-child {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+}
+
+.download button:last-child {
+  background-color: var(--card-background);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+}
+
+/* Card Metrics */
+.card {
+  /* This targets the div with class 'card' which contains the card-content wrapper */
+  margin-top: var(--padding-medium);
+}
+
+.card > .card-content {
+  /* This targets the inner 'card-content' that holds the 'card-details' */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--padding-large);
+}
+
+.card-details {
+  background-color: var(--card-background);
+  padding: var(--padding-large);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px hsla(0, 0%, 0%, 0.05);
+  border-left: 5px solid var(--primary-color);
+}
+
+.card-details h1 {
+  font-size: var(--font-large);
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.card-details .cost p {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: var(--padding-small) 0;
+  color: var(--primary-color);
+}
+
+.card-details .last p {
+  font-size: var(--font-small);
+  color: hsla(0, 0%, 50%, 1);
+}
+
+/* Summary and Billing Containers */
+.summary-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--padding-large);
+  align-items: start;
+}
+
+.summary,
+.billing-container,
+.outstanding-container {
+  background-color: var(--card-background);
+  padding: var(--padding-large);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px hsla(0, 0%, 0%, 0.05);
+}
+
+.summary .summary-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--padding-medium);
+}
+
+.summary .summary-card h1,
+.billing-container h2,
+.outstanding-container h2 {
+  font-size: var(--font-large);
+}
+
+.summary-view a {
+  text-decoration: none;
+  color: var(--text-dark);
+  margin-left: var(--padding-small);
+  font-size: var(--font-small);
+}
+
+/* Pseudo-class: Styling for the active link in summary-view */
+.summary-view a:first-child {
+  color: var(--paid-status-color);
+  font-weight: bold;
+}
+
+/* Invoice Table Headers */
+.summary-content-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr 1.5fr 0.8fr;
+  padding: var(--padding-small) 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--spacing-unit);
+}
+
+.summary-content-card h2 {
+  font-size: var(--font-medium);
+  font-weight: 600;
+  color: hsla(0, 0%, 40%, 1);
+}
+
+/* Invoice Table Rows */
+.summary > .summary > .outline {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr 1.5fr 0.8fr;
+  align-items: center;
+  padding: var(--padding-small) 0;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+/* Pseudo-class: Stripe effect for table rows */
+.summary > .summary > .outline:nth-child(even) {
+  background-color: hsla(210, 30%, 95%, 1);
+}
+
+.summary > .summary > .outline h3,
+.summary > .summary > .outline p {
+  font-size: var(--font-medium);
+  font-weight: normal;
+  color: var(--text-dark);
+}
+
+/* Status colors (assuming 'paid' is the common status here) */
+.summary > .summary > .outline p:nth-child(3) {
+  color: var(--paid-status-color);
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.summary > .summary > .outline .action {
+  display: flex;
+  gap: var(--padding-small);
+}
+
+.summary > .summary > .outline .action span,
+.summary > .summary > .outline .action i {
+  cursor: pointer;
+  color: var(--primary-light);
+  transition: color 0.2s;
+}
+
+/* Pseudo-class: Action icons hover */
+.summary > .summary > .outline .action span:hover,
+.summary > .summary > .outline .action i:hover {
+  color: var(--secondary-color);
+}
+
+/* Pagination */
+.turn-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--padding-large);
+  padding-top: var(--padding-medium);
+  border-top: 1px solid var(--border-color);
+}
+
+.previous a,
+.previous button {
+  text-decoration: none;
+  padding: var(--spacing-unit);
+  margin: 0 2px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-background);
+  color: var(--text-dark);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Pseudo-class: Selected button/link */
+.previous button:nth-child(2),
+.previous a:hover,
+.previous button:hover {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border-color: var(--primary-color);
+}
+
+.page {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-unit);
+  font-size: var(--font-small);
+}
+
+.page select {
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+/* Billing and Outstanding Containers (Right Side) */
+.bill-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--padding-medium);
+}
+
+.bill-card select {
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-light);
+}
+
+.routine,
+.cta {
+  display: flex;
+  gap: var(--padding-small);
+  margin-bottom: var(--padding-medium);
+}
+
+.routine button,
+.cta button {
+  padding: 5px 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-background);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Pseudo-class: Active routine/cta button */
+.routine button:first-child,
+.cta button:first-child {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border-color: var(--primary-color);
+}
+
+.routine button:hover,
+.cta button:hover {
+  background-color: hsla(208, 100%, 90%, 1);
+  color: var(--primary-color);
+}
+
+.billing-outline {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  padding: var(--padding-small) 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--spacing-unit);
+}
+
+.billing-outline h2 {
+  font-size: var(--font-medium);
+  font-weight: 600;
+  color: hsla(0, 0%, 40%, 1);
+}
+
+.sumary .outline {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  padding: var(--padding-small) 0;
+  align-items: center;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+.sumary .outline h3 {
+  font-size: var(--font-medium);
+  font-weight: normal;
+}
+
+.sumary .outline p {
+  font-size: var(--font-medium);
+}
+
+.sumary .outline p:last-child {
+  font-weight: bold;
+  color: var(--secondary-color);
+}
+
+.outstanding-container {
+  margin-top: var(--padding-large);
+}
+
+.outstanding {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--padding-medium) 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Pseudo-class: Targeting the last child in outstanding-container to remove bottom border */
+.outstanding-container .outstanding:last-child {
+  border-bottom: none;
+}
+
+.outstanding h2 {
+  font-size: var(--font-medium);
+  font-weight: normal;
+}
+
+.outstanding p {
+  font-size: var(--font-large);
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+/* ------------------------------------------- */
+
+/* ## Media Responsiveness (Tablet and Smartphone) */
+
+/* Tablet View (Max-width: 1024px) */
+@media (max-width: 1024px) {
+  /* Sidebar adjustments */
+  .header-section {
+    width: 200px;
+    padding: var(--padding-medium) var(--padding-small);
+  }
+
+  .nav-link h3 {
+    font-size: var(--font-small);
+  }
+
+  /* Main content adjustments */
+  .hero-section {
+    padding: var(--padding-medium);
+  }
+
+  .card > .card-content {
+    gap: var(--padding-medium);
+  }
+
+  .card-details {
+    padding: var(--padding-medium);
+  }
+
+  .card-details .cost p {
+    font-size: 1.75rem;
+  }
+
+  .summary-container {
+    grid-template-columns: 1fr; /* Stack the summary and billing sections */
+    gap: var(--padding-medium);
+  }
+
+  .summary-content-card,
+  .summary > .summary > .outline {
+    grid-template-columns: 1fr 1fr 1fr 1fr; /* Adjust columns, perhaps hide Subject */
+  }
+
+  .summary-content-card .outline:nth-child(4),
+  .summary > .summary > .outline p:nth-child(4) {
+    display: none; /* Hide 'Subject' column */
+  }
+
+  .billing-outline,
+  .sumary .outline {
+    grid-template-columns: 1.5fr 1fr 1fr; /* Maintain 3 columns */
+  }
+}
+
+/* Smartphone View (Max-width: 768px) */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column; /* Stack sidebar and main content */
+  }
+
+  /* Sidebar becomes a top navigation bar (or hidden/collapsed) */
+  .header-section {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .logo-nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .left-header-container,
+  .settings-help {
+    display: none; /* Hide full navigation for small screens, would typically be a hamburger menu */
+  }
+
+  .hero-section {
+    padding: var(--padding-medium) var(--padding-small);
+  }
+
+  .dashboard-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--padding-medium);
+  }
+
+  /* Adjust metric cards to stack */
+  .card > .card-content {
+    grid-template-columns: 1fr; /* Stack cards vertically */
+  }
+
+  .card-details {
+    border-left: none; /* Remove left border */
+    border-bottom: 3px solid var(--primary-color);
+  }
+
+  .card-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--padding-medium);
+  }
+
+  .download {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .download button {
+    flex-grow: 1;
+    margin-left: 0;
+  }
+
+  .download button:first-child {
+    margin-right: var(--spacing-unit);
+  }
+
+  /* Summary Table adjustment for very small screens */
+  .summary-content-card,
+  .summary > .summary > .outline {
+    grid-template-columns: 1fr 1fr 1fr; /* Show ID, Amount, Action */
+  }
+
+  .summary-content-card .outline:nth-child(3),
+  .summary > .summary > .outline p:nth-child(3),
+  .summary-content-card .outline:nth-child(4),
+  .summary > .summary > .outline p:nth-child(4) {
+    display: none; /* Hide Status and Subject */
+  }
+
+  .summary-content-card .outline:last-child,
+  .summary > .summary > .outline .action {
+    display: flex; /* Keep action visible */
+    justify-content: flex-end;
+  }
+
+  .turn-next {
+    flex-direction: column;
+    gap: var(--padding-medium);
+  }
+
+  /* Billing detail grid adjustment */
+  .billing-outline,
+  .sumary .outline {
+    grid-template-columns: 1fr 1fr; /* Hide one column, e.g., 'Transaction Date' */
+  }
+
+  .billing-outline .billing-content:nth-child(2),
+  .sumary .outline p:nth-child(2) {
+    display: none; /* Hide Transaction Date */
+  }
+}

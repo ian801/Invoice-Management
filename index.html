@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Management</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <section class="header-section">
+      <div class="logo-nav-container">
+        <div class="logo-container">
+          <h3>Union</h3>
+          <p>Mother Love Hospital</p>
+        </div>
+        <div class="left-header-container">
+          <div class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <h3>Dashboard</h3>
+          </div>
+          <div class="nav-link">
+            <i class="fa-solid fa-hospital-user"></i>
+            <h3>Patients</h3>
+          </div>
+          <div class="nav-link">
+            <i class="fa-solid fa-stethoscope"></i>
+            <h3>Doctors</h3>
+          </div>
+          <div class="nav-link">
+            <i class="fa-solid fa-hospital"></i>
+            <h3>Department</h3>
+          </div>
+          <div class="nav-link">
+            <i class="fa-solid fa-user-tie"></i>
+            <h3>Employee</h3>
+          </div>
+          <div class="nav-link">
+            <i class="fa-solid fa-prescription"></i>
+            <h3>Pharmacy</h3>
+          </div>
+          <div class="nav-link">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>Analysis</h3>
+          </div>
+          <div class="nav-link">
+            <i class="fa-solid fa-receipt"></i>
+            <h3>Invoice</h3>
+          </div>
+          <div class="nav-link">
+            <i class="fa-solid fa-square-poll-horizontal"></i>
+            <h3>Report</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-help">
+        <div class="setting">
+          <div class="nav-link">
+            <i class="fa-solid fa-gear"></i>
+            <h3>Settings</h3>
+          </div>
+          <div class="nav-link">
+            <span class="material-symbols-outlined"> info </span>
+            <h3>Help & Support</h3>
+          </div>
+          <div class="nav-link">
+            <span class="material-symbols-outlined"> login </span>
+            <h3>Logout</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="hero-section">
+      <div class="hero-section">
+        <div class="dashboard-link">
+          <div class="dashboard-search">
+            <h2>Dashboard</h2>
+          </div>
+          <div class="search-link-container">
+            <div class="search">
+              <span class="material-symbols-outlined"> search </span>
+            </div>
+            <div class="search">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+            <div class="avatar">
+              <img src="./image/profile.jpg" alt="profile image" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card-content">
+          <div class="overview-details">
+            <a href="">Overview</a>
+            <a href="">Paid</a>
+            <a href="">Overdue</a>
+          </div>
+          <div class="download">
+            <button><i class="fa-solid fa-download"></i>Download Report</button>
+            <button>
+              <span class="material-symbols-outlined"> filter_list </span>Filter
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <div class="card-details">
+            <div class="paid">
+              <h1>Paid Invoice</h1>
+            </div>
+            <div class="cost">
+              <p>$2,307.40</p>
+            </div>
+            <div class="last">
+              <p>Last updated: jan 20</p>
+            </div>
+          </div>
+          <div class="card-details">
+            <div class="paid">
+              <h1>Unpaid Invoice</h1>
+            </div>
+            <div class="cost">
+              <p>$56,500</p>
+            </div>
+            <div class="last">
+              <p>Last updated: jan 20</p>
+            </div>
+          </div>
+          <div class="card-details">
+            <div class="paid">
+              <h1>Overdue</h1>
+            </div>
+            <div class="cost">
+              <p>$250.65</p>
+            </div>
+            <div class="last">
+              <p>Last updated: jan 20</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-container">
+        <div class="summary">
+          <div class="summary-card">
+            <h1>Invoices Summary</h1>
+            <div class="summary-view">
+              <a href=""><i class="fa-solid fa-dot"></i>Paid</a>
+              <a href="">Ongoing</a>
+              <a href="">Unpaid</a>
+              <a href="">Unavailable</a>
+            </div>
+          </div>
+          <div class="summary-content-card">
+            <div class="outline">
+              <h2>Invoice ID</h2>
+            </div>
+            <div class="outlline">
+              <h2>Amount</h2>
+            </div>
+            <div class="outline">
+              <h2>Status</h2>
+            </div>
+            <div class="outline">
+              <h2>Subject</h2>
+            </div>
+            <div class="outline">
+              <h2>Action</h2>
+            </div>
+          </div>
+          <div class="summary">
+            <div class="outline">
+              <h3>#INV123</h3>
+              <p>$300.00</p>
+              <p>paid</p>
+              <p>Medicine Supply</p>
+              <div class="action">
+                <span class="material-symbols-outlined"> edit_square </span>
+                <i class="fa-solid fa-trash"></i>
+              </div>
+            </div>
+            <div class="outline">
+              <h3>#INV389</h3>
+              <p>$600.00</p>
+              <p>Paid</p>
+              <p>Medicine Supply</p>
+              <div class="action">
+                <span class="material-symbols-outlined"> edit_square </span>
+                <i class="fa-solid fa-trash"></i>
+              </div>
+            </div>
+            <div class="outline">
+              <h3>#INV392</h3>
+              <p>$200.00</p>
+              <p>Paid</p>
+              <p>Staff Payroll</p>
+              <div class="action">
+                <span class="material-symbols-outlined"> edit_square </span>
+                <i class="fa-solid fa-trash"></i>
+              </div>
+            </div>
+            <div class="outline">
+              <h3>#INV859</h3>
+              <p>$430.00</p>
+              <p>Paid</p>
+              <p>Medicine Supply</p>
+              <div class="action">
+                <span class="material-symbols-outlined"> edit_square </span>
+                <i class="fa-solid fa-trash"></i>
+              </div>
+            </div>
+            <div class="outline">
+              <h3>#INV023</h3>
+              <p>$654.00</p>
+              <p>Paid</p>
+              <p>Medicine Supply</p>
+              <div class="action">
+                <span class="material-symbols-outlined"> edit_square </span>
+                <i class="fa-solid fa-trash"></i>
+              </div>
+            </div>
+            <div class="outline">
+              <h3>#INV439</h3>
+              <p>$345.00</p>
+              <p>Paid</p>
+              <p>Medicine Supply</p>
+              <div class="action">
+                <span class="material-symbols-outlined"> edit_square </span>
+                <i class="fa-solid fa-trash"></i>
+              </div>
+            </div>
+            <div class="outline">
+              <h3>#INV893</h3>
+              <p>$429.00</p>
+              <p>Paid</p>
+              <p>Medicine Supply</p>
+              <div class="action">
+                <span class="material-symbols-outlined"> edit_square </span>
+                <i class="fa-solid fa-trash"></i>
+              </div>
+            </div>
+            <div class="outline">
+              <h3>#INV932</h3>
+              <p>$943.00</p>
+              <p>Paid</p>
+              <p>Medicine Supply</p>
+              <div class="action">
+                <span class="material-symbols-outlined"> edit_square </span>
+                <i class="fa-solid fa-trash"></i>
+              </div>
+            </div>
+          </div>
+          <div class="turn-next">
+            <div class="previous">
+              <a href="">Prev</a>
+              <button>1</button>
+              <button>2</button>
+              <button>...</button>
+              <button>7</button>
+              <button>8</button>
+              <button>Next</button>
+            </div>
+            <div class="page">
+              <h4>PAGE</h4>
+              <label for="select"></label>
+              <select name="number" id="select">
+                <option value="number">1</option>
+                <option value="number">2</option>
+                <option value="number">3</option>
+                <option value="number">24</option>
+              </select>
+              <h4>OF 24</h4>
+            </div>
+          </div>
+        </div>
+        <div class="billing-container">
+          <div class="bill-card">
+            <h2>Detail Billing</h2>
+            <select name="date" id="">
+              <option value="date">Today</option>
+            </select>
+          </div>
+          <div class="routine">
+            <button>All</button>
+            <button>Hospital</button>
+            <button>Doctors</button>
+          </div>
+          <div class="billing-outline">
+            <div class="billing-content">
+              <h2>Source</h2>
+            </div>
+            <div class="billing-content">
+              <h2>Transaction Date</h2>
+            </div>
+            <div class="billing-content">
+              <h2>Total Expense</h2>
+            </div>
+          </div>
+          <div class="sumary">
+            <div class="outline">
+              <h3>Aspirin Supply</h3>
+              <p>08/07/2024</p>
+              <p>$500.00</p>
+            </div>
+            <div class="outline">
+              <h3>Payroll</h3>
+              <p>08/07/2024</p>
+              <p>$9,250.00</p>
+            </div>
+            <div class="outline">
+              <h3>Utilities</h3>
+              <p>08/07/2024</p>
+              <p>$1,015.00</p>
+            </div>
+          </div>
+        </div>
+        <div class="outstanding-container">
+          <div class="bill-card">
+            <h2>Outstanding Invoice</h2>
+            <select name="date" id="">
+              <option value="date">Today</option>
+            </select>
+          </div>
+          <div class="cta">
+            <button>All</button>
+            <button>Hospital</button>
+            <button>Doctors</button>
+          </div>
+
+          <div class="outstanding">
+            <h2>Outstanding</h2>
+            <p>$17,400</p>
+          </div>
+          <div class="outstanding">
+            <h2>Paid This Month</h2>
+            <p>$23,000</p>
+          </div>
+          <div class="outstanding">
+            <h2>Unpaid This Month</h2>
+            <p>$3,400</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
